@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Calendar</title>
+</head>
+<body>
+    <h1>📅 Calendar Events</h1>
+    <a href="/add">➕ Add New Event</a>
+    <ul>
+        <li th:each="event : ${events}">
+            <span th:text="${event.title}"></span> -
+            <span th:text="${event.date}"></span>
+            <a th:href="@{/delete/{id}(id=${event.id})}">❌ Delete</a>
+        </li>
+    </ul>
+</body>
+</html>
